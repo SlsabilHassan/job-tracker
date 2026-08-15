@@ -1,0 +1,26 @@
+<style>
+  html, body { margin: 0; background: transparent; }
+  svg { display: block; }
+</style>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a93ea"/>
+      <stop offset="100%" stop-color="#2364bd"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0b2c55" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- squircle tile, inset the way macOS app icons are -->
+  <rect x="88" y="72" width="848" height="848" rx="196" fill="url(#tile)" filter="url(#drop)"/>
+
+  <!-- the funnel: descending bars, the app's whole idea in one glyph -->
+  <g fill="#ffffff">
+    <rect x="252" y="316" width="520" height="82" rx="26"/>
+    <rect x="252" y="452" width="372" height="82" rx="26" opacity="0.86"/>
+    <rect x="252" y="588" width="224" height="82" rx="26" opacity="0.72"/>
+    <rect x="252" y="724" width="104" height="82" rx="26" opacity="0.58"/>
+  </g>
+</svg>

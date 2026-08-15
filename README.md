@@ -91,6 +91,32 @@ http://localhost:3001 — one thing to keep running.
 > **Settings → Load sample data** fills an empty tracker with a realistic season
 > of applications so you can see the charts populated before you have your own.
 
+### Put it in the macOS Dock
+
+```bash
+./scripts/install-macos-app.sh
+```
+
+Builds `~/Applications/Job Tracker.app`. Launch it once, then right-click its
+Dock icon → **Options → Keep in Dock**.
+
+One click starts the server if it isn't running, waits until the API actually
+answers, and opens the UI in a chrome-less browser window — so it behaves like a
+real app rather than a bookmark. Click it again and it focuses the window you
+already have instead of stacking another.
+
+Two things that make it work, both non-obvious:
+
+- **Node is resolved by absolute path.** Apps launched from the Dock get a bare
+  `PATH` — Finder never runs your shell profile — so `node` is simply not found
+  otherwise.
+- **The browser hand-off runs in the foreground.** Backgrounding it looks right
+  but fails silently: launching via the Dock reaps the child process the moment
+  the launcher exits, and no window ever appears.
+
+Re-run the installer if you move the project — the absolute path is baked into
+the bundle at install time.
+
 ---
 
 ## Where your data lives
@@ -153,6 +179,7 @@ src/lib/stats.ts    Funnel, KPIs, weekly series, resume performance
 src/lib/stages.ts   Stage definitions and the furthest-stage derivation
 src/charts/         Funnel, applications-over-time, outcomes, resume table
 src/components/     Views, detail drawer, board, shared UI
+scripts/            macOS .app launcher and installer
 ```
 
 ### How live updates work
